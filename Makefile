@@ -7,7 +7,7 @@
 #
 # Workflow:
 #   1. edit files and commit on `master`
-#   2. make deploy      # push master, then publish it to the live site
+#   2. make deploy      # scan for secrets, push master, then publish it
 #
 # Run `make` or `make help` to list targets.
 # ---------------------------------------------------------------------------
@@ -28,5 +28,6 @@ preview: ## Serve the site locally at http://127.0.0.1:4000
 	python3 -m http.server $(PREVIEW_PORT) --bind 127.0.0.1
 
 deploy: ## Publish master to gh-pages (updates the live site at bazaga.ai)
+	python3 .github/skills/protect-secrets/scripts/scan_secrets.py
 	git push origin $(SRC_BRANCH)
 	git push --force origin $(SRC_BRANCH):$(DEPLOY_BRANCH)

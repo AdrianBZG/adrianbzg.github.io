@@ -26,6 +26,7 @@ assets/
   js/                      # theme.js + dark_mode.js (themes), common.js
   img/                     # photo, paper figures, product images, social-card SVG and PNG
   files/thesis.pdf         # PhD thesis
+.github/skills/            # skills for coding agents (not served by GitHub Pages)
 ```
 
 ## Local preview
@@ -42,16 +43,39 @@ make preview            # serves at http://127.0.0.1:4000
 - **Content / layout** — edit `index.html` and `research/index.html` directly.
 - **Styling** — edit [`assets/css/redesign.css`](assets/css/redesign.css). Cloudflare caches CSS and JS for four hours, so when you change either, bump its `?v=` key in all three pages.
 - **Announcement** — the highlighted link in the hero is the `.rx-announce` block in `index.html`. Edit it for the next big release, or delete it.
-- **News** — add a `.rx-news-item` block at the top of the `#rx-news` timeline in `index.html`. It is static HTML so that crawlers and link previews can read it.
+- **News** — add a `.rx-news-item` block to the `#rx-news` timeline in `index.html`, newest first. It is static HTML so that crawlers and link previews can read it.
 - **SEO** — each page carries its own `<title>`, meta description, Open Graph/Twitter tags and JSON-LD. Update the JSON-LD `Person` block in `index.html` when your role changes, and add new papers to the `ItemList` in `research/index.html`.
-- **Social card** — edit `assets/img/og-card-1200x630.svg`, then export it at 1200×630 to `assets/img/og-card-1200x630.png`, which is referenced by every page's `og:image`.
+- **Social card** — edit `assets/img/og-card-1200x630.svg`, then export it to `assets/img/og-card-1200x630.png` with `node .github/skills/check-site/scripts/browser.mjs card`. It is referenced by every page's `og:image`.
 
 ## Deployment
 
-Hosted on **GitHub Pages**, served directly from the `gh-pages` branch (no build or CI step). Day-to-day work happens on `master`; `make deploy` pushes `master` and force-mirrors it to `gh-pages`:
+Hosted on **GitHub Pages**, served directly from the `gh-pages` branch (no build or CI step). Day-to-day work happens on `master`; `make deploy` scans for secrets, pushes `master` and force-mirrors it to `gh-pages`:
 
 ```bash
 make deploy
+```
+
+## Agent skills
+
+[`.github/skills/`](.github/skills) teaches coding agents such as GitHub Copilot how this site is maintained, in the open [Agent Skills](https://agentskills.io) format. Agents load a skill by themselves when a task matches it.
+
+| Skill | Covers |
+| --- | --- |
+| [update-profile](.github/skills/update-profile/SKILL.md) | News, releases, numbers, role changes and other text |
+| [add-publication](.github/skills/add-publication/SKILL.md) | New papers and accepted preprints |
+| [edit-design](.github/skills/edit-design/SKILL.md) | Styles, layout, themes and navigation |
+| [update-social-card](.github/skills/update-social-card/SKILL.md) | The image shown when the site is shared |
+| [check-site](.github/skills/check-site/SKILL.md) | Checks, browser audit and screenshots |
+| [protect-secrets](.github/skills/protect-secrets/SKILL.md) | Keeping credentials and confidential information out of files and commits |
+| [publish-site](.github/skills/publish-site/SKILL.md) | Deploying, confirming the result and rolling back |
+
+Their scripts need no packages and work by hand too:
+
+```bash
+python3 .github/skills/check-site/scripts/check_site.py         # quick checks
+node .github/skills/check-site/scripts/browser.mjs audit        # accessibility, navigation and themes in a real browser
+python3 .github/skills/protect-secrets/scripts/scan_secrets.py  # is a secret about to be published?
+python3 .github/skills/publish-site/scripts/verify_live.py      # is the last deploy live?
 ```
 
 ## Credits

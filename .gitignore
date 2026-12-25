@@ -9,3 +9,13 @@ _site
 Gemfile.lock
 vendor
 
+# Files that usually hold credentials
+.env*
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+*.pem
+*.p12
+*.pfx
+*.har
