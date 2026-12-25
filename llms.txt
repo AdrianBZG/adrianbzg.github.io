@@ -2,8 +2,8 @@
 
 > Principal Research Scientist, Tech Lead (SLM) and Post-Training Lead at Microsoft, leading
 > end-to-end post-training for the Aion Instruct model family, Microsoft's foundational language
-> models for Windows: SFT, DPO, reinforcement learning (RLHF and RLVR), reward modeling, agentic
-> tool use, safety, alignment
+> models for Windows, released with open weights on Hugging Face and built into Microsoft Edge: SFT,
+> DPO, reinforcement learning (RLHF and RLVR), reward modeling, agentic tool use, safety, alignment
 > and evaluation. PhD in Machine Learning from the University of Cambridge. Based in London, UK.
 > Originally from Spain.
 
@@ -15,11 +15,23 @@ Also written as: Adrian Bazaga (unaccented), A. Bazaga.
 - At Microsoft since January 2025; previously Senior Research Scientist (Sep 2025 – Aug 2026)
   and Research Scientist (Jan – Aug 2025).
 - Leads end-to-end post-training for **the Aion Instruct model family**, Microsoft's foundational language models
-  for Windows, presented by Satya Nadella at Microsoft Build 2026 and shipped on Windows devices.
+  for Windows, presented by Satya Nadella at Microsoft Build 2026. Aion 1.0 Instruct is available with
+  open weights on Hugging Face, is built into Microsoft Edge, and is rolling out to Windows.
   This spans SFT, DPO, RLVR, RLHF, reward modeling, agentic tool use, safety and evaluation.
 - Led post-training for **Mu**, Microsoft's 0.3B on-device small language model, and built the
   Windows Settings agent shipping on Copilot+ devices.
 - Leads the model roadmap across data, training, post-training, evaluation and release readiness.
+
+## Model releases
+
+- [Aion 1.0 Instruct](https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B): Microsoft's 2.3B-parameter
+  on-device language model, released with open weights under the MIT license on 18 November 2026.
+  32K-token context window, eight languages. 30,000+ downloads on Hugging Face in just over five weeks.
+  [Built into Microsoft Edge](https://blogs.windows.com/msedgedev/2026/11/19/hybrid-intelligence-on-the-web-introducing-aion-instruct-and-prompt-api-in-microsoft-edge/),
+  replacing Phi-4-mini, and [rolling out to Windows](https://devblogs.microsoft.com/foundry-on-windows/aion-instruct-local-ai-windows-gpu/)
+  as the successor to Phi Silica. Adrián led its post-training.
+- [Mu](https://blogs.windows.com/windowsexperience/2025/06/23/introducing-mu-language-model-and-how-it-enabled-the-agent-in-windows-settings/):
+  Microsoft's 330M-parameter on-device language model behind the Windows Settings agent. Adrián led its post-training.
 
 ## Research areas
 
