@@ -55,7 +55,7 @@ artificial intelligence; geometric and graph deep learning; machine learning for
 - [On the Necessity of Learnable Sheaf Laplacians](https://arxiv.org/abs/2603.05395) — ICLR 2026
 - [Learning to Reason Over Time: Timeline Self-Reflection for Improved Temporal Reasoning in Language Models (TISER)](https://arxiv.org/abs/2504.05258) — ACL 2025
 - [Unsupervised Pretraining for Fact Verification by Language Model Distillation (SFAVEL)](https://arxiv.org/abs/2309.16540) — ICLR 2024
-- [HyperBERT: Mixing Hypergraph-Aware Layers with Language Models for Node Classification on Text-Attributed Graphs](https://arxiv.org/abs/2402.07309) — EMNLP 2024
+- [HyperBERT: Mixing Hypergraph-Aware Layers with Language Models for Node Classification on Text-Attributed Hypergraphs](https://arxiv.org/abs/2402.07309) — EMNLP 2024
 - [TabMDA: Tabular Manifold Data Augmentation for Any Classifier using Transformers with In-context Subsetting](https://arxiv.org/abs/2406.01805) — ICML 2024
 - [FLUID-LLM: Learning Computational Fluid Dynamics with Spatiotemporal-aware Large Language Models](https://arxiv.org/abs/2406.04501) — arXiv 2024
 - [SQLformer: Deep Auto-Regressive Query Graph Generation for Text-to-SQL Translation](https://arxiv.org/abs/2310.18376) — arXiv 2023
