@@ -1,24 +1,27 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-let toggleTheme = (theme) => {
-  if (theme == "dark") {
-    setTheme("light");
-  } else {
-    setTheme("dark");
-  }
+let systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+
+// The visitor's own choice, or null to follow the system setting. Earlier
+// versions stored the string "null", so only real theme names count.
+let chosenTheme = () => {
+  const theme = localStorage.getItem("theme");
+  return theme == "dark" || theme == "light" ? theme : null;
+}
+
+
+let toggleTheme = () => {
+  const theme = document.documentElement.getAttribute("data-theme") == "dark" ? "light" : "dark";
+  localStorage.setItem("theme", theme);
+  setTheme(theme);
 }
 
 
 let setTheme = (theme) =>  {
   transTheme();
-  if (theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-  }
-  else {
-    document.documentElement.removeAttribute("data-theme");
-  }
-  localStorage.setItem("theme", theme);
-  
+  document.documentElement.setAttribute("data-theme", theme);
+
   // Updates the background of medium-zoom overlay.
   if (typeof medium_zoom !== 'undefined') {
     medium_zoom.update({
@@ -37,15 +40,10 @@ let transTheme = () => {
 }
 
 
-let initTheme = (theme) => {
-  if (theme == null) {
-    const userPref = window.matchMedia;
-    if (userPref && userPref('(prefers-color-scheme: dark)').matches) {
-        theme = 'dark';
-    }
-  }
-  setTheme(theme);
+let initTheme = () => {
+  setTheme(chosenTheme() || (systemDark.matches ? "dark" : "light"));
 }
 
 
-initTheme(localStorage.getItem("theme"));
+systemDark.addEventListener("change", initTheme);
+initTheme();

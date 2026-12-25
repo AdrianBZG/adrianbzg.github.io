@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"/>
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1116"/>
-<link rel="stylesheet" href="/assets/css/main.css"> <link rel="stylesheet" href="/assets/css/redesign.css?v=2"> <link rel="canonical" href="https://bazaga.ai/">
+<link rel="stylesheet" href="/assets/css/main.css"> <link rel="stylesheet" href="/assets/css/redesign.css?v=3"> <link rel="canonical" href="https://bazaga.ai/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -126,7 +126,7 @@
   ]
 }
 </script>
-<script src="/assets/js/theme.js"></script> <script src="/assets/js/dark_mode.js"></script> </head> <body class="fixed-top-nav rx-page rx-home">
+<script src="/assets/js/theme.js?v=2"></script> <script src="/assets/js/dark_mode.js?v=2"></script> </head> <body class="fixed-top-nav rx-page rx-home">
 
   <header>
     <nav id="navbar" class="navbar navbar-light navbar-expand-md fixed-top">
@@ -141,13 +141,14 @@
             <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
             <li class="nav-item"><a class="nav-link" href="/research/">Publications</a></li>
             <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
-            <li class="nav-item"><a id="light-toggle" class="nav-link" title="Change theme" role="button" tabindex="0"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></a></li>
+            <li class="nav-item"><button id="light-toggle" class="nav-link" type="button" title="Change theme" aria-label="Change theme"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button></li>
           </ul>
         </div>
       </div>
     </nav>
   </header>
 
+  <main>
   <section class="rx-hero" id="top">
     <div class="rx-wrap rx-hero-grid">
       <div class="rx-hero-text">
@@ -210,7 +211,7 @@
         <p class="rx-theme-desc">Training more capable language models with less supervision: self-supervised pretraining and distillation, data augmentation that gets more from limited labels, and test-time self-reflection for stronger reasoning.</p>
         <div class="rx-papers">
           <div class="rx-paper">
-            <a class="rx-paper-fig" href="https://arxiv.org/abs/2309.16540" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/sfavel.png" alt="SFAVEL framework overview" loading="lazy"></a>
+            <a class="rx-paper-fig" href="https://arxiv.org/abs/2309.16540" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/sfavel.png" width="952" height="655" alt="SFAVEL framework overview" loading="lazy"></a>
             <div class="rx-paper-body">
               <div class="rx-paper-head"><span class="rx-badge">ICLR 2024</span> <a href="https://arxiv.org/abs/2309.16540" target="_blank" rel="noopener noreferrer">Unsupervised Pretraining for Fact Verification by Language Model Distillation</a></div>
               <p class="rx-paper-desc">Self-supervised claim verification without labeled data, distilling knowledge from a language model.</p>
@@ -218,7 +219,7 @@
             </div>
           </div>
           <div class="rx-paper">
-            <a class="rx-paper-fig" href="https://arxiv.org/abs/2504.05258" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/tiser.png" alt="TISER timeline self-reflection overview" loading="lazy"></a>
+            <a class="rx-paper-fig" href="https://arxiv.org/abs/2504.05258" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/tiser.png" width="2076" height="1082" alt="TISER timeline self-reflection overview" loading="lazy"></a>
             <div class="rx-paper-body">
               <div class="rx-paper-head"><span class="rx-badge">ACL 2025</span> <a href="https://arxiv.org/abs/2504.05258" target="_blank" rel="noopener noreferrer">Learning to Reason Over Time: Timeline Self-Reflection for Temporal Reasoning</a></div>
               <p class="rx-paper-desc">Timeline self-reflection that improves temporal reasoning with test-time compute; developed during my Amazon Science (AGI) work.</p>
@@ -226,7 +227,7 @@
             </div>
           </div>
           <div class="rx-paper">
-            <a class="rx-paper-fig" href="https://arxiv.org/abs/2406.01805" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/tabmda.png" alt="TabMDA method overview" loading="lazy"></a>
+            <a class="rx-paper-fig" href="https://arxiv.org/abs/2406.01805" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/tabmda.png" width="1767" height="404" alt="TabMDA method overview" loading="lazy"></a>
             <div class="rx-paper-body">
               <div class="rx-paper-head"><span class="rx-badge">ICML 2024</span> <a href="https://arxiv.org/abs/2406.01805" target="_blank" rel="noopener noreferrer">TabMDA: Tabular Manifold Data Augmentation with In-context Subsetting</a></div>
               <p class="rx-paper-desc">Training-free manifold data augmentation for tabular data via in-context subsetting.</p>
@@ -241,7 +242,7 @@
         <p class="rx-theme-desc">Learning on graphs, hypergraphs and richer geometric structure, from sheaf-theoretic message passing to hypergraph-aware language models for text-attributed networks.</p>
         <div class="rx-papers">
           <div class="rx-paper">
-            <a class="rx-paper-fig" href="https://arxiv.org/abs/2610.03556" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/grip.svg" alt="Figure 3: TRIP on a 22-cycle isolates an over-squashing transition across three feature distributions" title="Figure 3 from the paper (CC BY-NC-ND 4.0)" loading="lazy"></a>
+            <a class="rx-paper-fig" href="https://arxiv.org/abs/2610.03556" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/grip.svg" width="1878" height="507" alt="Figure 3: TRIP on a 22-cycle isolates an over-squashing transition across three feature distributions" title="Figure 3 from the paper (CC BY-NC-ND 4.0)" loading="lazy"></a>
             <div class="rx-paper-body">
               <div class="rx-paper-head"><span class="rx-badge">NeurIPS 2026</span> <a href="https://arxiv.org/abs/2610.03556" target="_blank" rel="noopener noreferrer">Get a GRIP, this will be a long TRIP: A Quantifiable Long-Range Framework for Verifying Over-squashing</a></div>
               <p class="rx-paper-desc">A quantifiable long-range framework for verifying over-squashing in graph neural networks.</p>
@@ -249,7 +250,7 @@
             </div>
           </div>
           <div class="rx-paper">
-            <a class="rx-paper-fig" href="https://arxiv.org/abs/2402.07309" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/hyperbert.png" alt="HyperBERT model overview" loading="lazy"></a>
+            <a class="rx-paper-fig" href="https://arxiv.org/abs/2402.07309" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/hyperbert.png" width="1510" height="852" alt="HyperBERT model overview" loading="lazy"></a>
             <div class="rx-paper-body">
               <div class="rx-paper-head"><span class="rx-badge">EMNLP 2024</span> <a href="https://arxiv.org/abs/2402.07309" target="_blank" rel="noopener noreferrer">HyperBERT: Mixing Hypergraph-Aware Layers with Language Models</a></div>
               <p class="rx-paper-desc">Hypergraph-aware layers fused with language models for node classification.</p>
@@ -271,7 +272,7 @@
         <p class="rx-theme-desc">Deep learning for scientific discovery: spatiotemporal LLMs for physical simulation, and models for genomics and biomedical imaging that turn raw measurements into insight.</p>
         <div class="rx-papers">
           <div class="rx-paper">
-            <a class="rx-paper-fig" href="https://arxiv.org/abs/2406.04501" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/fluid-llm.png" alt="FLUID-LLM overview" loading="lazy"></a>
+            <a class="rx-paper-fig" href="https://arxiv.org/abs/2406.04501" target="_blank" rel="noopener noreferrer"><img src="/assets/img/research/papers/fluid-llm.png" width="2270" height="820" alt="FLUID-LLM overview" loading="lazy"></a>
             <div class="rx-paper-body">
               <div class="rx-paper-head"><span class="rx-badge">arXiv 2024</span> <a href="https://arxiv.org/abs/2406.04501" target="_blank" rel="noopener noreferrer">FLUID-LLM: Computational Fluid Dynamics with Spatiotemporal-aware LLMs</a></div>
               <p class="rx-paper-desc">Spatiotemporal-aware large language models for computational fluid dynamics.</p>
@@ -279,7 +280,7 @@
             </div>
           </div>
           <div class="rx-paper">
-            <div class="rx-paper-fig"><img src="/assets/img/research/papers/gene-cancer.png" alt="Genome-wide gene–cancer association discovery overview" loading="lazy"></div>
+            <div class="rx-paper-fig"><img src="/assets/img/research/papers/gene-cancer.png" width="905" height="603" alt="Genome-wide gene–cancer association discovery overview" loading="lazy"></div>
             <div class="rx-paper-body">
               <div class="rx-paper-head"><span class="rx-badge">Nature Sci. Rep. 2020</span> <span class="rx-theme-plain">Genome-wide Investigation of Gene–Cancer Associations for Target Discovery</span></div>
               <p class="rx-paper-desc">Genome-wide discovery of gene–cancer associations to predict therapeutic targets.</p>
@@ -298,7 +299,7 @@
       <p class="rx-section-lead">Beyond publications, my work ships in production language models running on Windows devices for millions of users worldwide, and now in open weights that anyone can run, study and build on.</p>
       <div class="rx-cards">
         <div class="rx-card">
-          <div class="rx-card-media"><img src="/assets/img/aion1.webp" alt="Aion on-device AI on Windows 11" loading="lazy"></div>
+          <div class="rx-card-media rx-card-media-cover"><img src="/assets/img/aion1.webp" alt="Aion on-device AI on Windows 11" loading="lazy"></div>
           <h3>Aion Instruct</h3>
           <p>Post-training lead for Windows’ foundational language model family, <a href="https://www.youtube.com/live/FFMm454fxNA?t=268s" target="_blank" rel="noopener noreferrer">unveiled by Satya Nadella at Build 2026</a>. Aion 1.0 Instruct is now open-weights on Hugging Face, built into Microsoft Edge, and rolling out to Windows.</p>
           <div class="rx-metrics">
@@ -308,7 +309,7 @@
             <span class="rx-metric">MIT license</span>
           </div>
           <div class="rx-link-btns">
-            <a href="https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B" target="_blank" rel="noopener noreferrer"><img src="/assets/img/huggingface.svg" alt=""> Hugging Face</a>
+            <a href="https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B" target="_blank" rel="noopener noreferrer"><img src="/assets/img/huggingface.svg" alt="" width="16" height="15"> Hugging Face</a>
             <a href="https://blogs.windows.com/msedgedev/2026/11/19/hybrid-intelligence-on-the-web-introducing-aion-instruct-and-prompt-api-in-microsoft-edge/" target="_blank" rel="noopener noreferrer"><i class="fab fa-edge"></i> Edge Blog</a>
             <a href="https://blogs.windows.com/windowsdeveloper/2026/06/02/build-2026-furthering-windows-as-the-trusted-platform-for-development/" target="_blank" rel="noopener noreferrer"><i class="fab fa-windows"></i> Windows Developer Blog</a>
           </div>
@@ -448,6 +449,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="rx-footer">
     <div class="rx-wrap">
       <div>© 2026 Adrián Bazaga. Updates automated with AI.</div>
@@ -462,7 +465,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.4.4/umd/popper.min.js" integrity="sha512-eUQ9hGdLjBjY3F41CScH3UX+4JDSI9zXeroz7hJ+RteoCaY+GP/LDoM8AO+Pt+DRFw3nXqsjh9Zsts8hnYv8/A==" crossorigin="anonymous"></script> <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha512-M5KW3ztuIICmVIhjSqXe01oV2bpe248gOxqmlcYrEzAvws7Pw3z6BK0iGbrwvdrUQUhi3eXgtxp5I8PDo9YfjQ==" crossorigin="anonymous"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/4.19.1/js/mdb.min.js" integrity="sha512-Mug9KHKmroQFMLm93zGrjhibM2z2Obg9l6qFG2qKjXEXkMp/VDkI4uju9m4QKPjWSwQ6O2qzZEnJDEeCw0Blcw==" crossorigin="anonymous"></script> <script type="text/javascript">
   $(function () {$('[data-toggle="tooltip"]').tooltip()})
-  </script> <script src="/assets/js/common.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDZ33Y0K4J"></script> <script>
+  </script> <script src="/assets/js/common.js?v=2"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-SDZ33Y0K4J"></script> <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());

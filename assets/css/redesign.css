@@ -16,7 +16,7 @@
   --rx-surface-2: #f4f6fa;
   --rx-ink: #1b2130;
   --rx-ink-soft: #4b5566;
-  --rx-muted: #7b8494;
+  --rx-muted: #667085;
   --rx-border: #e6eaf0;
   --rx-border-strong: #d3d9e3;
   --rx-accent: #2f6bed;
@@ -60,6 +60,9 @@ html[data-theme="dark"] {
 }
 
 /* -------- Base ----------------------------------------------------------- */
+/* Height of the fixed navbar, so jumping to a section doesn't hide its heading. */
+html { scroll-padding-top: 56px; }
+
 body.rx-page {
   font-family: var(--rx-sans);
   color: var(--rx-ink);
@@ -79,7 +82,7 @@ body.rx-page .container { max-width: var(--rx-maxw); }
 .rx-legacy { display: none !important; }
 
 /* Only the fully-redesigned pages drop the legacy fixed-footer spacing. */
-body.rx-home, body.rx-research { padding-bottom: 0; }
+body.rx-home, body.rx-research, body.rx-error { padding-bottom: 0; }
 
 .rx-page h1, .rx-page h2, .rx-page h3, .rx-page h4 {
   font-family: var(--rx-serif);
@@ -92,6 +95,7 @@ body.rx-home, body.rx-research { padding-bottom: 0; }
 .rx-page a { color: var(--rx-accent); text-decoration: none; }
 .rx-page a:hover { color: var(--rx-accent-strong); text-decoration: underline; }
 .rx-page ::selection { background: var(--rx-accent-soft); }
+.rx-page :focus-visible { outline: 2px solid var(--rx-accent) !important; outline-offset: 2px; }
 
 /* Inline SVG flag: emoji flags don't render on Windows. */
 .rx-flag { height: 0.78em; width: auto; vertical-align: -0.06em; border-radius: 2px; }
@@ -102,7 +106,7 @@ body.rx-home, body.rx-research { padding-bottom: 0; }
 .rx-section { padding: 46px 0; border-top: 1px solid var(--rx-border); }
 .rx-section:first-of-type { border-top: 0; }
 
-.rx-eyebrow {
+.rx-page .rx-eyebrow {
   font-family: var(--rx-sans);
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -126,9 +130,14 @@ body.rx-home, body.rx-research { padding-bottom: 0; }
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--rx-border);
+  opacity: 1;
   padding: 0.5rem 0;
   transition: background 0.3s ease, border-color 0.3s ease;
 }
+.rx-page #navbar > .container { padding-left: 20px; padding-right: 20px; }
+.rx-page #navbar .navbar-toggler { margin-right: -0.75rem; }
+/* mdb.min.css hardcodes a black menu icon, which disappears on the dark navbar. */
+html[data-theme="dark"] .rx-page #navbar .navbar-toggler-icon { filter: invert(1); }
 .rx-page #navbar .navbar-brand.title {
   font-family: var(--rx-serif);
   font-weight: 600 !important;
@@ -201,7 +210,7 @@ body.rx-home, body.rx-research { padding-bottom: 0; }
   display: inline-block; font-family: var(--rx-sans);
   font-size: 0.68rem; font-weight: 700; letter-spacing: 0.03em;
   text-transform: uppercase; padding: 0.24rem 0.55rem; border-radius: 6px;
-  background: var(--rx-accent-soft); color: var(--rx-accent);
+  background: var(--rx-accent-soft); color: var(--rx-accent-strong);
   border: 1px solid transparent; white-space: nowrap;
 }
 .rx-chip {
@@ -259,7 +268,7 @@ body.rx-home, body.rx-research { padding-bottom: 0; }
 .rx-theme-num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; flex: none; border-radius: 8px;
-  background: var(--rx-accent-soft); color: var(--rx-accent);
+  background: var(--rx-accent-soft); color: var(--rx-accent-strong);
   font-family: var(--rx-sans); font-size: 0.95rem; font-weight: 700;
 }
 .rx-theme-desc { color: var(--rx-ink-soft); margin: 0 0 18px; max-width: 62em; }
@@ -298,6 +307,7 @@ body.rx-home, body.rx-research { padding-bottom: 0; }
   overflow: hidden; margin-bottom: 14px;
 }
 .rx-card-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.rx-card-media.rx-card-media-cover img { object-fit: cover; }
 .rx-card-icon {
   width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
   background: var(--rx-accent-soft); color: var(--rx-accent); font-size: 1.2rem; margin-bottom: 12px;
@@ -387,6 +397,10 @@ body.rx-home, body.rx-research { padding-bottom: 0; }
 .rx-footer-social { display: flex; gap: 14px; }
 .rx-footer-social a { color: var(--rx-muted) !important; font-size: 1.05rem; text-decoration: none !important; }
 .rx-footer-social a:hover { color: var(--rx-accent) !important; }
+
+/* -------- Error page ----------------------------------------------------- */
+body.rx-error { display: flex; flex-direction: column; min-height: 100vh; }
+.rx-error .rx-footer { margin-top: auto; }
 
 /* -------- Responsive ----------------------------------------------------- */
 @media (max-width: 860px) {

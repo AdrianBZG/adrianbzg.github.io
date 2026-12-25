@@ -6,4 +6,8 @@ $(document).ready(function() {
         $(this).parent().parent().find(".bibtex.hidden").toggleClass('open');
     });
     $('.navbar-nav').find('a').removeClass('waves-effect waves-light');
+    // On phones the open menu would otherwise cover the section it just jumped to.
+    $('#rxNav a').click(function() {
+        $('#rxNav').collapse('hide');
+    });
 });

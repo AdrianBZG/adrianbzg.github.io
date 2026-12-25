@@ -40,7 +40,7 @@ make preview            # serves at http://127.0.0.1:4000
 ## Editing
 
 - **Content / layout** — edit `index.html` and `research/index.html` directly.
-- **Styling** — edit [`assets/css/redesign.css`](assets/css/redesign.css). Cloudflare caches it for four hours, so bump the `?v=` key on its `<link>` in `index.html` when a change has to go live together with new HTML.
+- **Styling** — edit [`assets/css/redesign.css`](assets/css/redesign.css). Cloudflare caches CSS and JS for four hours, so when you change either, bump its `?v=` key in all three pages.
 - **Announcement** — the highlighted link in the hero is the `.rx-announce` block in `index.html`. Edit it for the next big release, or delete it.
 - **News** — add a `.rx-news-item` block at the top of the `#rx-news` timeline in `index.html`. It is static HTML so that crawlers and link previews can read it.
 - **SEO** — each page carries its own `<title>`, meta description, Open Graph/Twitter tags and JSON-LD. Update the JSON-LD `Person` block in `index.html` when your role changes, and add new papers to the `ItemList` in `research/index.html`.
