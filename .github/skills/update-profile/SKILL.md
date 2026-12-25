@@ -19,7 +19,7 @@ git pull && git merge origin/gh-pages   # normally "Already up to date."
 - **Use only public information.** If you cannot find a public source for something, ask before putting it on the site.
 - **Say exactly what Adrián did.** A team releases a model ("we released"); he leads its post-training ("I led its post-training"). Never add or inflate a role, result or award.
 - **Keep planned, rolling out and shipped apart.** Use the word the source supports.
-- **Choose wording that stays true**: "passed 30,000 downloads", or "30,000+ downloads in just over five weeks". Round down.
+- **Choose wording that stays true**: "passed 30,000 downloads", or "30,000+ downloads in just over a month". Round down.
 - **Quote exactly**, and link to the source.
 - **If part of a request does not hold up**, make the rest of the change and leave that part as it was. Tell the user why, and what would settle it.
 

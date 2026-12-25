@@ -26,7 +26,7 @@ Also written as: Adrian Bazaga (unaccented), A. Bazaga.
 
 - [Aion 1.0 Instruct](https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B): Microsoft's 2.3B-parameter
   on-device language model, released with open weights under the MIT license on 18 November 2026.
-  32K-token context window, eight languages. 30,000+ downloads on Hugging Face in just over five weeks.
+  32K-token context window, eight languages. 30,000+ downloads on Hugging Face in just over a month.
   [Built into Microsoft Edge](https://blogs.windows.com/msedgedev/2026/11/19/hybrid-intelligence-on-the-web-introducing-aion-instruct-and-prompt-api-in-microsoft-edge/),
   replacing Phi-4-mini, and [rolling out to Windows](https://devblogs.microsoft.com/foundry-on-windows/aion-instruct-local-ai-windows-gpu/)
   as the successor to Phi Silica. Adrián led its post-training.
