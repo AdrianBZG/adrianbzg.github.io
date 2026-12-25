@@ -73,11 +73,18 @@ def main():
             return f"{SITE}/robots.txt?v={commit[:7]}"
         return f"{SITE}/{path[:-len('index.html')] if path.endswith('index.html') else path}" + (f"?v={keys[path]}" if path in keys else "")
 
+    def is_live(path):
+        # Ask past the cache first. Requesting the real address before the deploy is out would make
+        # Cloudflare store the old file under the new ?v= key and serve it to visitors.
+        address, expected = url(path), comparable(path, files[path])
+        fresh = f"{address}{'&' if '?' in address else '?'}fresh={time.time_ns()}"
+        return all(comparable(path, fetch(link)) == expected for link in (fresh, address))
+
     pending, started = list(files), time.monotonic()
     while True:
         with ThreadPoolExecutor(8) as pool:
-            served = dict(zip(pending, pool.map(fetch, map(url, pending))))
-        pending = [path for path in pending if comparable(path, served[path]) != comparable(path, files[path])]
+            live = dict(zip(pending, pool.map(is_live, pending)))
+        pending = [path for path in pending if not live[path]]
         waited = time.monotonic() - started
         if not pending or waited > args.timeout:
             break
